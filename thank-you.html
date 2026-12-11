@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شكراً، وصلنا طلبك</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A1C2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* =========================================================
+   CONFIG – same PIXEL_ID as in index.html
+   ========================================================= */
+const PIXEL_ID   = '1121053177431810';            // e.g. '123456789012345'
+const UNIT_PRICE = 99;
+const PRODUCT_NAME = 'ممحاة إزالة الشعر';
+
+const PIXEL_ON = /^\d{6,}$/.test(String(PIXEL_ID).trim());
+if (PIXEL_ON) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', String(PIXEL_ID).trim());
+  fbq('track', 'PageView');
+}
+</script>
+
+<style>
+:root{--rose:#B8735A;--plum:#3A1C2E;--blush:#FBEDE7;--cta:#D9466F;--cta-dark:#a92f52;--muted:#7a5d6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Readex Pro",system-ui,sans-serif;font-size:16px;line-height:1.75;color:var(--plum);
+  background:var(--blush);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"El Messiri","Readex Pro",sans-serif;font-weight:700;line-height:1.3}
+.topbar{background:var(--plum);color:#fbeee9;text-align:center;font-size:13px;padding:8px 12px}
+.wrap{max-width:480px;margin:0 auto;padding:40px 20px 48px}
+.check{width:88px;height:88px;border-radius:50%;margin:0 auto 18px;
+  background:radial-gradient(circle at 30% 25%,#e8a48a,var(--rose) 60%,#9a5c46);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -10px rgba(154,92,70,.7);
+  animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.check svg{width:44px;height:44px}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+h1{text-align:center;font-size:32px;margin-bottom:8px}
+.lead{text-align:center;color:var(--muted);font-size:17px;margin-bottom:26px}
+.card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 18px 40px -22px rgba(58,28,46,.45)}
+.card h2{font-size:20px;margin-bottom:12px}
+.prod{display:flex;gap:12px;align-items:center;padding-bottom:14px;margin-bottom:6px;border-bottom:1px dashed #ead5cc}
+.prod img{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none}
+.prod b{display:block}
+.prod span{font-size:14px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f4e6e0;font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted);flex:none}
+.row b{font-weight:600;text-align:left;word-break:break-word}
+.row.total b{font-family:"El Messiri",sans-serif;font-size:24px;color:var(--cta)}
+.steps{list-style:none;margin-top:22px;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;font-size:15px}
+.steps li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blush);color:var(--rose);
+  font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.back{display:block;text-align:center;margin-top:26px;color:var(--rose);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar">توصيل لكل المدن الليبية، والدفع عند الاستلام</div>
+
+<main class="wrap">
+  <div class="check" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h1>شكراً، وصلنا طلبك</h1>
+  <p class="lead">بنتصلوا بيك قريب باش نأكدوا الطلب.</p>
+
+  <div class="card" id="summary" hidden>
+    <h2>ملخص الطلب</h2>
+    <div class="prod">
+      <img src="img/product-box.jpg" width="72" height="72" alt="">
+      <div><b>ممحاة الكريستال لإزالة الشعر</b><span>الدفع عند الاستلام</span></div>
+    </div>
+    <div class="row"><span>الاسم</span><b id="s-name"></b></div>
+    <div class="row"><span>الهاتف</span><b id="s-phone" dir="ltr"></b></div>
+    <div class="row"><span>المدينة</span><b id="s-city"></b></div>
+    <div class="row" id="r-address"><span>العنوان</span><b id="s-address"></b></div>
+    <div class="row"><span>الكمية</span><b id="s-qty"></b></div>
+    <div class="row total"><span>المجموع</span><b id="s-total"></b></div>
+  </div>
+
+  <ol class="steps">
+    <li><i>1</i>بنتصلوا بيك باش نأكدوا الطلب والعنوان.</li>
+    <li><i>2</i>التوصيل من يوم لـ 3 أيام حسب المدينة.</li>
+    <li><i>3</i>تدفعي كاش للمندوب لما يوصلك الطلب.</li>
+  </ol>
+
+  <a class="back" href="index.html">الرجوع للصفحة الرئيسية</a>
+</main>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  let o = null;
+  try { o = JSON.parse(sessionStorage.getItem('hairEraser_order') || 'null'); } catch(_){}
+  // fall back to the URL if sessionStorage was cleared
+  if (!o && params.get('id')){
+    const q = Math.max(1, parseInt(params.get('q'), 10) || 1);
+    o = { id: params.get('id'), name: params.get('n') || '', city: params.get('c') || '', qty: q, total: q*UNIT_PRICE };
+  }
+  if (!o) return;
+
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  set('s-name', o.name || '—');
+  set('s-phone', o.phone || '—');
+  set('s-city', o.city || '—');
+  if (o.address) set('s-address', o.address); else document.getElementById('r-address').hidden = true;
+  set('s-qty', o.qty + (o.qty > 1 ? ' حبات' : ' حبة'));
+  set('s-total', Number(o.total).toLocaleString('en-US') + ' دينار');
+  document.getElementById('summary').hidden = false;
+
+  // Purchase – fire once per order
+  if (PIXEL_ON && window.fbq && o.id){
+    const key = 'hairEraser_purchase_' + o.id;
+    let fired = false;
+    try { fired = localStorage.getItem(key) === '1'; } catch(_){}
+    if (!fired){
+      fbq('track', 'Purchase', { value: o.total, currency: 'LYD', content_name: PRODUCT_NAME, num_items: o.qty },
+          { eventID: 'order_' + o.id });
+      try { localStorage.setItem(key, '1'); } catch(_){}
+    }
+  }
+})();
+</script>
+</body>
+</html>

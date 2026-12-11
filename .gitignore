@@ -1,0 +1,21 @@
+# Notes / prompts
+*.md
+
+# Secrets
+.env*
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Raw source images (the site uses img/)
+assets/
+
+# Vercel local folder
+.vercel/
